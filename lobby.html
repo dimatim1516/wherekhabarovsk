@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ВОТ ЭТА СТРОКА -->
+<title>Лобби</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.css" />
+<!-- Прогрев соединений с серверами Google / Street View -->
+<link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://maps.google.com" crossorigin>
+<link rel="preconnect" href="https://streetviewpixels-pa.googleapis.com">
+<link rel="preconnect" href="https://khms0.googleapis.com">
+<link rel="dns-prefetch" href="https://maps.googleapis.com">
+<link rel="dns-prefetch" href="https://maps.google.com">
+<link rel="dns-prefetch" href="https://streetviewpixels-pa.googleapis.com">
+<link rel="dns-prefetch" href="https://khms0.googleapis.com">
+<script src="https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js"></script>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="preload" as="image" href="/zhylikresp.webp">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at center, #1e2a5a 0%, #0f172a 100%); height: 100vh; overflow: hidden; color: #eee; }
+    .hidden { display: none !important; }
+
+    .leaflet-control-zoom, .leaflet-control-attribution { display: none !important; }
+
+    /* ТЕМНЫЕ СКРОЛЛБАРЫ */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #1e2a5a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e94560; }
+
+    /* ЭКРАН ОЖИДАНИЯ */
+    .lobby-layout { display: flex; justify-content: space-between; align-items: center; height: 100vh; padding: 0 5%; gap: 20px; }
+    .lobby-left { flex: 1; max-width: 400px; background: rgba(22, 33, 62, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .trivia-title { font-size: 1.2em; color: #ffd166; margin-bottom: 15px; font-weight: bold; }
+    .trivia-question { font-size: 1.3em; line-height: 1.4; margin-bottom: 20px; min-height: 80px; }
+    .trivia-timer { width: 60px; height: 60px; border-radius: 50%; background: conic-gradient(#e94560 100%, transparent 0); display: flex; justify-content: center; align-items: center; font-size: 1.5em; font-weight: bold; margin: 0 auto; position: relative; transition: background 1s linear; }
+    .trivia-timer::after { content: ''; position: absolute; width: 50px; height: 50px; background: #16213e; border-radius: 50%; }
+    .trivia-timer span { position: relative; z-index: 1; }
+    .results-msg { text-align: center; font-size: 1.1em; font-weight: bold; margin-top: 15px; height: 20px; }
+
+    .lobby-center { width: 500px; flex-shrink: 0; position: relative; z-index: 10; }
+    .card { background: rgba(22, 33, 62, 0.85); backdrop-filter: blur(12px); padding: 30px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); text-align: center; }
+    h2 { margin-bottom: 15px; font-size: 1.6em; }
+    h3 { margin: 15px 0 10px; font-size: 1em; opacity: 0.9; text-align: left; }
+    .share-row { display: flex; gap: 8px; margin-bottom: 15px; }
+    .share-row code { flex: 1; background: rgba(15, 23, 42, 0.8); padding: 10px; border-radius: 8px; color: #aadaff; font-family: monospace; font-size: 14px; }
+    
+    ul#player-list { list-style: none; padding: 0; margin-bottom: 15px; text-align: left; max-height: 150px; overflow-y: auto; }
+    ul#player-list li { padding: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .player-name { flex: 1; display: flex; align-items: center; gap: 8px; }
+    
+    .color-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; flex-shrink: 0; position: relative; overflow: hidden; display: inline-block; vertical-align: middle; }
+    .color-dot input[type="color"] { position: absolute; top: -10px; left: -10px; width: 40px; height: 40px; cursor: pointer; opacity: 0; }
+    
+    .player-actions { display: flex; gap: 5px; }
+    .action-btn { background: none; border: none; cursor: pointer; font-size: 16px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; opacity: 0.8; transition: 0.2s; padding: 0; line-height: 1; }
+    .action-btn:hover { opacity: 1; transform: scale(1.15); }
+    
+    label { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; font-size: 0.9em; }
+    select, input[type=number], input[type=text] { background: #0f172a; color: #fff; border: 1px solid #333; padding: 6px; border-radius: 6px; outline: none; }
+    select { scrollbar-width: thin; scrollbar-color: #e94560 #0f172a; }
+    select::-webkit-scrollbar { width: 6px; }
+    select::-webkit-scrollbar-track { background: #0f172a; }
+    select::-webkit-scrollbar-thumb { background: #e94560; border-radius: 3px; }
+    
+        /* КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК КАРТ */
+    .custom-select-wrapper { position: relative; flex: 1; margin-left: 10px; }
+    .custom-select-trigger {
+        background: #0f172a; color: #fff; border: 1px solid #333; padding: 8px 10px;
+        border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between;
+        align-items: center; font-size: 14px;
+    }
+    .custom-select-trigger::after { content: '▼'; font-size: 10px; color: #fff; }
+    .custom-select-options {
+        position: absolute; top: 100%; left: 0; right: 0; background: #16213e;
+        border: 1px solid #0f3460; border-radius: 6px; margin-top: 5px;
+        max-height: min(360px, 40vh); /* запасной предел (~10 пунктов); app.js уточняет высоту под экран */
+        overflow-y: auto; z-index: 1000; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .custom-select-options.open { display: block; }
+    .custom-option {
+        padding: 8px 10px; cursor: pointer; font-size: 14px; color: #ccc;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .custom-option:hover { background: rgba(233, 69, 96, 0.2); color: #fff; }
+    .custom-option.selected { background: rgba(233, 69, 96, 0.4); color: #fff; font-weight: bold; }
+    
+    /* Темный скроллбар для кастомного списка */
+    .custom-select-options { scrollbar-width: thin; scrollbar-color: #e94560 #0f172a; }
+    .custom-select-options::-webkit-scrollbar { width: 8px; }
+    .custom-select-options::-webkit-scrollbar-track { background: #0f172a; }
+    .custom-select-options::-webkit-scrollbar-thumb { background: #e94560; border-radius: 4px; }
+
+        /* Скрываем крестик на десктопе по умолчанию */
+    #close-sidebar-btn {
+        display: none;
+    }
+    button { padding: 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, #e94560, #ff5b76); color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s; width: 100%; margin-top: 10px; }
+    button:hover:not(:disabled) { transform: scale(1.02); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; background: #555; }
+    #copy-link { width: auto; margin: 0; padding: 10px; font-size: 14px; }
+
+    .lobby-right { flex: 1; max-width: 400px; display: flex; flex-direction: column; gap: 15px; }
+    .flag-btn { background: rgba(22, 33, 62, 0.6); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 10px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; height: 110px; animation: slideIn 0.3s ease-out; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .flag-btn:hover { border-color: #ffd166; background: rgba(255, 209, 102, 0.1); transform: scale(1.05); }
+    .flag-btn img { width: 130px; height: 100%; object-fit: fill; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+    .flag-btn.correct { border-color: #2ecc71; background: rgba(46, 204, 113, 0.2); }
+    .flag-btn.wrong { border-color: #e94560; background: rgba(233, 69, 96, 0.2); opacity: 0.5; }
+
+    /* ИГРОВОЙ ЭКРАН */
+    #playing-view { position: fixed; inset: 0; background: #1a1a2e; }
+    #pano-wrap { position: absolute; top: 0; left: 0; right: 320px; bottom: clamp(250px, 45vh, 550px); background: #000; overflow: hidden;}
+    
+    #pano-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    /* iframe сдвинут вверх на 110px и выступает за низ на 45px: блок адреса Google и нижняя строка
+       оказываются за границей #pano-wrap (overflow:hidden) и не видны */
+    #pano-fallback-iframe { position: absolute; top: -110px; left: 0; width: 100%; height: calc(100% + 155px); border: none; display: none; transform-origin: top left; will-change: transform; }
+    
+    .g-mask { position: absolute; background: #1a1a2e; z-index: 10; pointer-events: none; display: none; }
+    .g-mask-top-left { top: 0; left: 0; width: 0; height: 0; }
+    .g-mask-bottom-right { bottom: 0; right: 0; width: 0; height: 0; }
+    .g-mask-bottom-left { bottom: 0; left: 0; width: 0; height: 0; }
+    body.use-fallback .g-mask { display: block; }
+
+    /* === ЖЕСТКАЯ ВЕРХНЯЯ ПАНЕЛЬ === */
+    .top-bar { 
+        position: absolute; top: 0; left: 0; right: 0; 
+        display: flex; justify-content: space-between; align-items: flex-start; 
+        padding: 12px 20px; 
+        pointer-events: none; /* Клики проходят сквозь пустую панель */
+        z-index: 1000; 
+    }
+    
+    .top-left { 
+        display: flex; flex-direction: column; gap: 10px; 
+        pointer-events: auto; /* Клики работают только по иконкам */
+        z-index: 1001;
+    }
+
+   /* ТАЙМЕР (Всегда строго по центру) */
+    .top-center { 
+        position: absolute; 
+        left: 50%; 
+        transform: translateX(-50%); 
+        top: 12px; 
+        pointer-events: none; /* Чтобы таймер не перекрывал клики под ним */
+        z-index: 1002;
+    }
+    
+    /* ПРАВЫЙ БЛОК (Кнопка меню и музыка - всегда справа) */
+    .top-right { 
+        position: absolute;
+        right: 20px;
+        top: 1px;
+        display: flex; 
+        align-items: flex-start; 
+        gap: 15px; 
+        pointer-events: auto; 
+        z-index: 1005;
+    }
+    
+    .map-icons { display: flex; align-items: center; gap: 8px; }
+    .map-icon { cursor: pointer; transition: 0.2s; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+    .map-icon:hover { transform: scale(1.15); border: 1px solid #fff; }
+
+    /* МИНИ-КАРТА */
+    #minimap-container { position: absolute; bottom: 0; left: 0; right: 320px; height: clamp(250px, 45vh, 550px); z-index: 10; background: #111; border-top: 2px solid #0f3460; transition: all 0.3s ease; }
+    #minimap { width: 100%; height: 100%; }
+    #minimap .leaflet-container { width: 100%; height: 100%; background: #111; }
+    
+    #toggle-map-btn { position: absolute; bottom: 10px; left: 10px; z-index: 999; background: rgba(15, 23, 42, 0.9); color: white; border: 1px solid #555; border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 12px; width: auto; margin: 0; }
+    
+    #minimap-container.collapsed {
+        width: 200px; height: 150px; right: 20px; bottom: 3px;
+        border: 2px solid #e94560; border-radius: 10px; overflow: hidden; cursor: pointer;
+    }
+    #minimap-container.collapsed #toggle-map-btn { display: none; }
+
+    #guess-controls { 
+        position: absolute; 
+        right: 333px; 
+        z-index: 999; 
+        transition: bottom 0.3s; 
+        bottom: calc(clamp(250px, 45vh, 550px) + 5px); /* Кнопка висит над развернутой картой */
+    }
+    
+    /* Если мини-карта свернута, кнопка падает вниз */
+    #minimap-container.collapsed ~ #guess-controls {
+        bottom: 5px;
+    }
+    
+    #submit-btn { padding: 14px 28px; font-size: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.5); width: auto; margin: 0; }
+    
+    #side-scoreboard { position: absolute; top: 0; right: 0; bottom: 0; width: 320px; background: #16213e; border-left: 2px solid #0f3460; z-index: 1000; display: flex; flex-direction: column; }
+    #side-scoreboard h3 { padding: 16px 16px 10px 16px; margin: 0; }
+    #score-list { flex: 1; overflow-y: auto; padding: 0 16px; max-height: 200px; }
+    .sb-row { padding: 10px; border-bottom: 1px solid #0f3460; display: flex; align-items: center; gap: 8px;}
+    .sb-row.me { background: rgba(233,69,96,.15); border-radius: 6px; }
+
+    .side-actions { padding: 16px; border-top: 2px solid #0f3460; display: flex; flex-direction: column; gap: 8px; background: #111c33;}
+    .side-btn { margin: 0; padding: 10px; font-size: 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.2s; }
+    .side-btn:hover { transform: translateY(-2px); }
+    .side-btn.help { background: #3498db; color: white; }
+    .side-btn.fifty { background: #f1c40f; color: #111; }
+    .side-btn.alarm:disabled {
+    opacity: 1;
+    filter: brightness(0.45) grayscale(0.6);
+    cursor: not-allowed;
+    transform: none;
+}
+
+    /* ЧАТ И ЭМОДЗИ */
+    #chat-box { flex: 1; min-height: 180px; background: #0a1120; overflow-y: auto; padding: 10px; font-size: 12px; border-top: 1px solid #0f3460; display: flex; flex-direction: column; }
+    .chat-msg { margin-bottom: 6px; line-height: 1.3; word-break: break-word; }
+    .chat-msg b { color: #ffd166; }
+    .chat-msg.help-req { color: #3498db; font-style: italic; background: rgba(52, 152, 219, 0.2); padding: 4px; border-radius: 4px; margin-top: 4px; }
+    .chat-msg.alarm-req { color: #e94560; font-style: italic; background: rgba(233, 69, 96, 0.2); padding: 4px; border-radius: 4px; margin-top: 4px; }
+    .chat-msg.fifty-req { color: #f1c40f; font-style: italic; background: rgba(241, 196, 15, 0.2); padding: 4px; border-radius: 4px; margin-top: 4px; }
+    .chat-msg.altmap-req { color: #9b59b6; font-style: italic; background: rgba(155, 89, 182, 0.2); padding: 4px; border-radius: 4px; margin-top: 4px; }
+    .chat-emoji { height: 64px; object-fit: contain; vertical-align: middle; }
+    
+    #chat-input-area { display: flex; background: #0f172a; border-top: 1px solid #0f3460; padding: 8px; position: relative; }
+    #emoji-btn { width: 36px; margin: 0 5px 0 0; padding: 0; background: #333; color: #ffd166; }
+    #chat-input { flex: 1; background: transparent; border: none; color: white; padding: 8px; outline: none; font-size: 13px; }
+    #chat-send-btn { width: 40px; margin: 0 0 0 5px; padding: 0; font-size: 14px; background: #2ecc71; color: white; border-radius: 6px; }
+    
+        #emoji-picker {
+        position: absolute; bottom: 100%; left: -150px; width: 320px; 
+        background: #16213e; border: 2px solid #0f3460; border-radius: 10px;
+        z-index: 100; box-shadow: 0 -5px 15px rgba(0,0,0,0.5);
+        display: flex; flex-direction: column;
+    }
+
+    /* Вкладки с картинками */
+    .emoji-tabs {
+        display: flex; border-bottom: 2px solid #0f3460; flex-shrink: 0;
+    }
+    .emoji-tab {
+        flex: 1; padding: 5px; background: #0f172a; border: none; cursor: pointer; 
+        display: flex; justify-content: center; align-items: center; transition: 0.2s; border-radius: 0; margin: 0;
+    }
+    .emoji-tab:first-child { border-top-left-radius: 8px; }
+    .emoji-tab:last-child { border-top-right-radius: 8px; }
+    .emoji-tab.active { background: #16213e; border-bottom: 2px solid #ffd166; }
+    
+    .tab-img { width: 32px; height: 32px; object-fit: contain; }
+
+    /* Сетка смайлов */
+    .emoji-list {
+        display: grid; gap: 8px; padding: 10px; max-height: 260px; overflow-y: auto; overflow-x: hidden;
+    }
+    
+    /* Разные сетки для паков */
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .emoji-list::-webkit-scrollbar { width: 8px; }
+    .emoji-list::-webkit-scrollbar-track { background: #0f172a; }
+    .emoji-list::-webkit-scrollbar-thumb { background: #e94560; border-radius: 4px; }
+
+    /* Сами смайлы (теперь они адаптивные) */
+    .emoji-item { 
+        width: 100%; 
+        height: auto; 
+        aspect-ratio: 1; /* Делаем ячейки идеально квадратными */
+        object-fit: contain; 
+        cursor: pointer; 
+        transition: transform 0.2s; 
+        background: rgba(0,0,0,0.2); /* Легкий фон для прозрачных картинок */
+        border-radius: 6px;
+        padding: 2px;
+    }
+    .emoji-item:hover { transform: scale(1.1); }
+
+    #music-btn { cursor: pointer; font-size: 1.3em; opacity: 0.8; transition: 0.2s; user-select: none; }
+    #music-btn:hover { opacity: 1; transform: scale(1.1); }
+    
+    #music-volume-container { position: absolute; top: 55px; right: 1%; background: rgba(15, 23, 42, 0.95); padding: 15px 10px; border-radius: 15px; border: 1px solid #0f3460; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 200; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+    #music-volume { writing-mode: vertical-lr; direction: rtl; width: 8px; height: 100px; accent-color: #e94560; cursor: pointer; }
+    #music-play-btn { background: none; border: none; color: white; cursor: pointer; font-size: 1.2em; width: auto; margin: 0; padding: 0; }
+
+    .timer { font-size: 1.6em; font-weight: 700; color: #ffd166; transition: color 0.3s; text-align: center; }
+    .timer.low { color: #e94560 !important; animation: pulse 1s infinite !important; font-size: 1.9em !important; }
+    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+    
+    #stolen-time-msg { position: absolute; top: 125px; left: 50%; transform: translateX(-50%); color: #e94560; font-size: 2em; font-weight: bold; text-shadow: 0 0 10px black; pointer-events: none; z-index: 100; animation: fallAndFade 2s forwards; }
+    @keyframes fallAndFade { 0% { opacity: 0; transform: translate(-50%, -20px) scale(0.5); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.2); } 80% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, 20px) scale(1); } }
+
+    #thief-overlay { position: absolute; top: 119.5px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 90; }
+    #thief-gif { position: absolute; left: 0; top: -119.5px; width: 80px; height: auto; pointer-events: none; }
+    #thief-btn { pointer-events: auto; background: linear-gradient(135deg, #e94560, #ff5b76); color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 0 10px rgba(233,69,96,0.8); cursor: pointer; animation: thiefPulse 0.5s infinite alternate; width: fit-content; }
+    @keyframes thiefPulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+    .reveal-container { position: fixed; inset: 0; background: #1a1a2e; }
+    #reveal-map { position: absolute; top: 0; left: 0; right: 400px; bottom: 0; background: #f2efe9; overflow: hidden; }
+    .reveal-sidebar { position: absolute; top: 0; right: 0; bottom: 0; width: 400px; background: #16213e; padding: 20px; overflow-y: scroll; border-left: 2px solid #0f3460; }
+    .reveal-sidebar h2 { margin-bottom: 16px; }
+    .reveal-sidebar h3 { margin-top: 20px; margin-bottom: 10px; }
+    .correct-answer { padding: 12px; background: #0f3460; border-radius: 8px; margin-bottom: 14px; }
+    .player-result { padding: 8px 4px; border-bottom: 1px solid #0f3460; display: flex; align-items: center; gap: 8px; }
+    .player-result.missed { opacity: .55; }
+    .final-row { padding: 14px; border-bottom: 1px solid #0f3460; border-radius: 6px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px;}
+    .final-row.winner { background: linear-gradient(135deg,#ffd166,#f9c74f); color: #111; font-weight: 700; }
+
+    .player-tooltip { background: rgba(0,0,0,0.8) !important; border: none !important; color: white !important; font-weight: bold; font-size: 11px; padding: 3px 6px !important; border-radius: 4px !important; box-shadow: none !important; }
+    .player-tooltip::before { display: none !important; }
+
+    .wait-host-text { color: #ffd166; font-size: 1.2em; font-weight: bold; margin: 20px 0; text-align: center; }
+    .leave-btn { background: #555; margin-top: 10px; }
+    .leave-btn:hover { background: #777; }
+
+    #finished-view { position: fixed; inset: 0; background-image: url('/lastfon.png'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 50; display: flex; justify-content: center; align-items: center; }
+    #finished-view .card { background: rgba(22, 33, 62, 0.85); }
+
+   /* === АДАПТАЦИЯ ДЛЯ УЗКИХ ЭКРАНОВ === */
+    @media (max-width: 720px) {
+        /* Разрешаем прокрутку страницы, так как контент может не влезть */
+        body { overflow-y: auto; height: auto; min-height: 100vh; }
+        
+        /* Скрываем боковые блоки */
+        .lobby-left, .lobby-right { display: none !important; }
+        
+        /* Перестраиваем лобби по центру */
+        .lobby-layout { 
+            flex-direction: column; 
+            height: auto; 
+            min-height: 100vh;
+            justify-content: center; 
+            align-items: center; 
+            padding: 20px 10px; 
+        }
+        
+        /* Карточка лобби на всю ширину экрана */
+        .lobby-center { 
+            width: 100%; 
+            max-width: 100%; 
+            margin: 0; 
+        }
+        
+        /* Уменьшаем отступы внутри карточки для мобильных */
+        .card { padding: 20px 15px; }
+    }
+    
+       /* Кнопка меню (по умолчанию скрыта) */
+    #toggle-sidebar-btn { 
+        display: none; 
+        pointer-events: auto; /* <--- ВОТ ЭТО РЕШИТ ПРОБЛЕМУ С КЛИКОМ */
+        background: none; 
+        border: none; 
+        color: white; 
+        font-size: 24px; 
+        cursor: pointer; 
+        padding: 0; 
+        margin-right: 10px;
+        text-shadow: inherit;
+    }
+
+  /* === МОБИЛЬНАЯ АДАПТАЦИЯ (< 850px) === */
+    @media (max-width: 850px) {
+        /* Показываем бургер */
+        #toggle-sidebar-btn { display: block !important; }
+
+        /* Жестко фиксируем правый блок в колонку */
+        .top-right { 
+            position: absolute !important;
+            top: 15px !important;
+            right: 15px !important;
+            display: flex !important;
+            flex-direction: column !important; /* <--- КОЛОНКА */
+            align-items: flex-end !important;
+            gap: 12px !important; /* Расстояние между ними по вертикали */
+            pointer-events: auto !important; 
+            z-index: 2000 !important;
+        }
+
+        /* Защита для кнопки бургера */
+        #toggle-sidebar-btn {
+            pointer-events: auto !important;
+            position: relative !important;
+            margin: 0 !important;
+            padding: 5px !important;
+            z-index: 2001 !important;
+            background: rgba(0,0,0,0.5) !important; /* Темный фон для видимости */
+            border-radius: 5px;
+        }
+        
+        /* Жестко прибиваем крестик к правому верхнему углу */
+        #close-sidebar-btn {
+            display: block !important;
+            position: absolute !important;
+            top: 4px !important;
+            right: 15px !important; /* Прижимаем вправо */
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 2005;
+            padding: 0;
+            margin: 0;
+            width: auto;
+        }
+
+        /* Отодвигаем заголовок Счёт и сам список вправо, чтобы они не прятались под крестиком */
+        #side-scoreboard h3 { 
+            padding-right: 40px; 
+            padding-top: 15px; 
+        }
+
+        /* Защита для музыки */
+        #music-btn {
+            pointer-events: auto !important;
+            position: relative !important;
+            margin: 0 !important;
+            padding: 5px !important;
+            font-size: 1.5em !important;
+            z-index: 2001 !important;
+            background: rgba(0,0,0,0.5) !important; /* Темный фон */
+            border-radius: 5px;
+        }
+
+        /* Скрываем сайдбар */
+        #side-scoreboard {
+            position: fixed; right: 0; top: 0; bottom: 0; width: 320px; z-index: 1000;
+            transform: translateX(100%); transition: transform 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+        }
+        #side-scoreboard.open { transform: translateX(0); }
+        
+        /* Освобождаем место для панорамы */
+        #pano-wrap { right: 0 !important; }
+        #minimap-container { right: 0 !important; }
+        
+        /* Иконки карт в колонку */
+        .top-left { flex-direction: column; align-items: flex-start; }
+        .map-icons { flex-direction: column; gap: 5px; margin-top: 5px; }
+        
+        /* Сдвигаем кнопку ответа */
+        #guess-controls { right: 20px !important; }
+        
+                /* Показываем крестик на мобильных */
+        #close-sidebar-btn { display: block !important; }
+        
+        /* Отодвигаем заголовок Счёт, чтобы он не налезал на крестик */
+        #side-scoreboard h3 { padding-right: 40px; padding-top: 10px; }
+    }
+    
+        /* =====================================================================
+       ДОПОЛНЕНИЯ: ссылка-приглашение, панель чата (ПК/телефон), адаптация под телефоны
+       ===================================================================== */
+
+    /* Длинная ссылка больше не выталкивает кнопку «Копировать» */
+    .share-row code { min-width: 0; overflow-wrap: anywhere; }
+    #copy-link { flex-shrink: 0; white-space: nowrap; }
+
+    /* Значок непрочитанных сообщений на кнопке панели */
+    .chat-badge {
+        position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px;
+        border-radius: 9px; background: #e94560; color: #fff; font-size: 11px; font-weight: bold;
+        line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #0f172a; pointer-events: none; text-shadow: none;
+    }
+    #toggle-sidebar-btn.has-unread { animation: chatPing 1.2s ease-in-out infinite; }
+    @keyframes chatPing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+    /* ПК: боковую панель можно свернуть, карты занимают освободившееся место */
+    @media (min-width: 851px) {
+        .top-right { flex-direction: column; align-items: center; gap: 8px; }
+        #toggle-sidebar-btn {
+            display: block; order: 2; position: relative; width: auto; margin: 0;
+            padding: 2px 9px 4px; font-size: 22px; line-height: 1;
+            background: rgba(0,0,0,0.5); border-radius: 6px; text-shadow: none;
+        }
+        #music-volume-container { top: 95px; }
+        #side-scoreboard { transition: transform 0.3s ease; }
+        #guess-controls { transition: bottom 0.3s, right 0.3s; }
+        #playing-view.sb-collapsed #side-scoreboard { transform: translateX(100%); }
+        #playing-view.sb-collapsed #pano-wrap,
+        #playing-view.sb-collapsed #minimap-container { right: 0; }
+        #playing-view.sb-collapsed #guess-controls { right: 13px; }
+    }
+    
+        /* «Помощь друга» после нажатия: чуть темнее и некликабельна */
+    .side-btn.help:disabled { opacity: 1; filter: brightness(0.6); cursor: default; transform: none; }
+
+    /* Телефоны и узкие окна: экран между раундами - карта сверху, результаты снизу */
+    @media (max-width: 850px) {
+        #reveal-map { right: 0; bottom: 46%; }
+        .reveal-sidebar {
+            top: auto; left: 0; width: 100%; height: 46%;
+            border-left: none; border-top: 2px solid #0f3460; padding: 12px 14px;
+        }
+        .reveal-sidebar h2 { font-size: 1.15em; margin-bottom: 8px; }
+        .reveal-sidebar h3 { margin: 10px 0 6px; font-size: 0.95em; }
+        .correct-answer { padding: 8px 10px; margin-bottom: 8px; font-size: 0.9em; }
+        .player-result { padding: 5px 2px; font-size: 0.9em; flex-wrap: wrap; }
+        #reveal-scoreboard { font-size: 0.9em; }
+        #next-round-btn { padding: 10px; font-size: 15px; margin: 10px 0 4px; position: sticky; bottom: 0; z-index: 2; /* кнопка всегда видна внизу панели */
+            
+        /* Окно смайлов: прижато к правому краю панели и не выходит за экран */
+        #emoji-picker { left: auto; right: 0; width: min(320px, calc(100vw - 8px)); }
+        .emoji-item { width: 100%; max-width: 64px; height: auto; aspect-ratio: 1; justify-self: center; }  /* смайлы подстраиваются под ширину окна */
+        } 
+    }
+    
+    
+
+    @media (max-width: 720px) {
+        .share-row code { font-size: 12px; padding: 8px; }
+        .player-name { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }   /* длинный ник не расширяет список */
+        #copy-link { padding: 8px 10px; font-size: 13px; }
+        /* Финальный экран */
+        #finished-view { padding: 0 12px; }
+        #finished-view .card { max-height: 94vh; overflow-y: auto; }
+        .final-row { padding: 10px 12px; font-size: 0.95em; text-align: left; overflow-wrap: anywhere; }
+        .wait-host-text { font-size: 1em; margin: 14px 0; }
+    }
+        /* Низкие экраны (телефон в горизонтальном положении): боковая панель компактнее, поле чата не уходит за край */
+    @media (max-height: 500px) {
+        #side-scoreboard h3 { padding: 8px 40px 4px 16px; font-size: 14px; }
+        #score-list { max-height: 70px; }
+        .side-actions { flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 6px; }
+        .side-btn { flex: 1 1 45%; padding: 6px; font-size: 12px; }
+        #chat-box { min-height: 0; }
+    }
+    
+        /* Телефоны: окно смайлов не выходит за экран */
+    @media (max-width: 850px) {
+        #chat-input-area #emoji-picker { left: auto !important; right: 0 !important; width: min(320px, calc(100vw - 8px)) !important; }
+        .emoji-item { width: 100%; max-width: 64px; height: auto; aspect-ratio: 1; justify-self: center; }
+    }
+    
+/* Скрытая разминка */
+.lobby-layout.trivia-collapsed .lobby-left {
+    visibility: hidden;
+}
+
+.lobby-layout.trivia-collapsed .lobby-left > :not(.trivia-toggle) {
+    display: none;
+}
+
+.lobby-layout.trivia-collapsed .lobby-left .trivia-toggle {
+    visibility: visible;
+}
+
+.lobby-layout.trivia-collapsed .lobby-right {
+    visibility: hidden;
+}
+
+/* Заголовок лобби и переключатель разминки */
+.lobby-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.lobby-title-row h2 {
+    margin-bottom: 15px;
+}
+
+.trivia-switch {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 24px;
+    padding: 3px;
+    margin: 0;
+    border-radius: 20px;
+    background: #e94560;
+    cursor: pointer;
+}
+
+.trivia-switch span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+}
+
+.lobby-layout.trivia-collapsed .trivia-toggle {
+    display: none;
+}
+
+.lobby-layout.trivia-collapsed .trivia-switch {
+    display: block;
+    background: #34415f;
+}
+
+.lobby-layout.trivia-collapsed .trivia-switch span {
+    transform: translateX(18px);
+}
+
+/* === Высота мини-карты: переменная, которую меняем перетаскиванием === */
+#playing-view {
+    --minimap-height: clamp(250px, 45vh, 550px);
+}
+#pano-wrap {
+    bottom: var(--minimap-height);
+}
+#minimap-container {
+    height: var(--minimap-height);
+}
+#guess-controls {
+    bottom: calc(var(--minimap-height) + 5px);
+}
+
+/* Невидимая зона захвата за верхнюю грань мини-карты.
+   HTML-элемент не нужен — используется ::before. */
+#minimap-container::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    z-index: 25;
+    cursor: ns-resize;
+    touch-action: none;
+}
+#minimap-container.collapsed::before {
+    display: none;
+}
+
+/* Подсветка верхней границы при перетаскивании */
+#minimap-container.resizing {
+    border-top-color: #ffd166;
+}
+
+/* Во время ресайза убираем transition, чтобы ничего не «плыло» */
+#minimap-container.resizing,
+#playing-view.resizing-minimap #pano-wrap,
+#playing-view.resizing-minimap #guess-controls {
+    transition: none !important;
+}
+
+/* === Кнопка выхода в главное меню === */
+.exit-home-btn {
+    position: absolute;
+    left: 0;
+    top: 35%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    color: #eee;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 5;
+}
+.exit-home-btn:hover {
+    background: rgba(233, 69, 96, 0.35);
+    border-color: #e94560;
+    color: #fff;
+    transform: translateY(-50%) scale(1.06);
+}
+
+#sidebar-exit-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #eee;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 2010;
+}
+#sidebar-exit-btn:hover {
+    background: rgba(233, 69, 96, 0.35);
+    border-color: #e94560;
+    color: #fff;
+}
+
+/* На телефонах рядом с крестиком закрытия панели, чтобы не перекрывались */
+@media (max-width: 850px) {
+    #sidebar-exit-btn {
+        top: 5px;
+        right: 48px;
+        width: 32px;
+        height: 32px;
+    }
+    #side-scoreboard h3 {
+        padding-right: 90px;
+    }
+}
+
+    /* Телефоны: ползунок громкости - горизонтально слева от кнопки музыки; свёрнутая мини-карта в 2 раза меньше */
+    @media (max-width: 850px) {
+        #music-volume-container { top: 64px; right: 62px; flex-direction: row; padding: 8px 12px; gap: 10px; border-radius: 12px; }
+        #music-volume { writing-mode: horizontal-tb; direction: ltr; width: 110px; height: 8px; }
+        #minimap-container.collapsed { width: 125px; height: 100px; }
+    }
+    
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="waiting-view" class="view hidden">
+    <div class="lobby-layout">
+    <div class="lobby-left">
+            <div class="trivia-title">🌍 Разминка путешественника</div>
+            <div class="trivia-question" id="trivia-question">Загрузка вопроса...</div>
+            <div class="trivia-timer" id="trivia-timer"><span>15</span></div>
+            <div class="results-msg" id="results-msg"></div>
+            <button id="trivia-toggle" class="trivia-toggle">Скрыть разминку</button>
+        </div>
+        <div class="lobby-center">
+            <div class="card">
+                <div class="lobby-title-row">
+                    <a href="/" class="exit-home-btn" onclick="event.preventDefault(); location.replace('/');" title="Выйти в главное меню">
+    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+        <path d="M14 12H4"/>
+        <polyline points="7 9 4 12 7 15"/>
+    </svg>
+</a>
+                    <h2>Лобби</h2>
+                    <button id="trivia-switch" class="trivia-switch" title="Показать разминку" aria-label="Показать разминку">
+                    <span></span>
+                    </button>
+                </div>
+                <p>Ссылка для друзей:</p>
+                <div class="share-row">
+                  <code id="share-link"></code>
+                  <button id="copy-link">Копировать</button>
+                </div>
+                <h3>Игроки</h3>
+                <ul id="player-list"></ul>
+                <div id="host-controls" class="hidden">
+                  <h3>Настройки</h3>
+                    <div class="setting-row" style="display: flex; align-items: center; justify-content: space-between; margin: 8px 0; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px; font-size: 0.9em;">
+                      <span>Карта</span>
+                      <div class="custom-select-wrapper">
+                          <div class="custom-select-trigger" id="custom-select-trigger">Загрузка...</div>
+                          <div class="custom-select-options" id="custom-select-options"></div>
+                          <select id="map-select" style="display: none;"></select>
+                      </div>
+                  </div>
+                  <label>Раундов <input type="number" id="rounds-input" min="1" max="50" value="5"></label>
+                  <label>Время на раунд
+                    <select id="time-select">
+                      <option value="30">30 сек</option>
+                      <option value="60">60 сек</option>
+                      <option value="120" selected>120 сек</option>
+                    </select>
+                  </label>
+                  <label><span>Не повторять локации</span> <input type="checkbox" id="norepeat-check" checked></label>
+                  <button id="start-btn">Начать игру</button>
+                </div>
+                <p id="waiting-hint" style="margin-top: 10px; font-size: 0.9em; opacity: 0.7;"></p>
+            </div>
+        </div>
+        <div class="lobby-right" id="flags-container"></div>
+    </div>
+  </div>
+
+  <div id="playing-view" class="view hidden">
+    <div id="pano-wrap">
+      <div id="pano-container"></div>
+      <iframe id="pano-fallback-iframe" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      
+      <div class="g-mask g-mask-top-left"></div>
+      <div class="g-mask g-mask-bottom-right"></div>
+      <div class="g-mask g-mask-bottom-left"></div>
+
+      <div id="thief-overlay" class="hidden">
+          <img id="thief-gif" src="" alt="Thief">
+          <button id="thief-btn">ЖУЛИК! (0/0)</button>
+      </div>
+
+      <div id="stolen-time-msg" class="hidden">-15 сек</div>
+
+      <div class="top-bar">
+        <div class="top-left">
+            <span>Раунд <b id="round-num">1</b>/<b id="round-total">5</b> </span>
+            <div class="map-icons">
+                <img src="/g.png" id="google-pano-btn" class="map-icon" title="Google">
+                <img src="/ya.png" id="yandex-pano-btn" class="map-icon" title="Яндекс">
+                <img src="/p.png" id="panoramax-btn" class="map-icon" title="Panoramax">
+                <img src="/m.png" id="alt-pano-btn" class="map-icon" title="Mapillary">
+            </div>
+        </div>
+        
+        <div class="top-center">
+            <span class="timer" id="timer">120</span>
+        </div>
+        
+        <div class="top-right">
+            <button id="toggle-sidebar-btn" title="Меню"><span id="sb-icon">☰</span><span id="chat-badge" class="chat-badge hidden"></span></button>
+            <span id="music-btn" title="Музыка">🔇</span>
+        </div>
+      </div>
+
+      <div id="music-volume-container" class="hidden">
+          <button id="music-play-btn">▶️</button>
+          <input type="range" id="music-volume" min="0" max="100" value="20">
+      </div>
+    </div>
+    
+    <div id="minimap-container">
+        <div id="minimap"></div>
+        <button id="toggle-map-btn">Свернуть</button>
+    </div>
+
+    <div id="guess-controls"><button id="submit-btn" disabled>Ответить</button></div>
+    
+    <div id="side-scoreboard">
+        <button id="close-sidebar-btn">✖</button>
+        <h3>Счёт</h3>
+        <a href="/" id="sidebar-exit-btn" onclick="event.preventDefault(); location.replace('/');" title="Выйти в главное меню">
+    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/>
+        <path d="M14 12H4"/>
+        <polyline points="7 9 4 12 7 15"/>
+    </svg>
+</a>
+        <div id="score-list"></div>
+        
+        <div class="side-actions">
+            <button id="help-btn" class="side-btn help">🆘 Помощь друга</button>
+            <button id="fifty-btn" class="side-btn fifty">50 на 50</button>
+            <button id="alarm-btn" class="side-btn alarm">🚨 Alarm!! (Скип)</button>
+        </div>
+        
+        <div id="chat-box"></div>
+
+        <div id="chat-input-area">
+            <button id="emoji-btn">😀</button>
+            <input type="text" id="chat-input" placeholder="Написать в чат..." maxlength="100">
+            <button id="chat-send-btn">➤</button>
+                    <div id="emoji-picker" class="hidden">
+                <div class="emoji-tabs">
+                    <button class="emoji-tab active" data-pack="smail"><img src="/smail1.png" class="tab-img"></button>
+                    <button class="emoji-tab" data-pack="gachi"><img src="/gachi1.png" class="tab-img"></button>
+                    <button class="emoji-tab" data-pack="deko"><img src="/deko1.png" class="tab-img"></button>
+                    <button class="emoji-tab" data-pack="smeh"><img src="/smeh1.png" class="tab-img"></button>
+                    <button class="emoji-tab" data-pack="tachki"><img src="/tachki1.png" class="tab-img"></button>
+                </div>
+                <div class="emoji-list grid-4" id="emoji-list"></div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div id="reveal-view" class="view hidden">
+    <div class="reveal-container">
+      <div id="reveal-map"></div>
+      <div class="reveal-sidebar">
+        <h2>Раунд <span id="reveal-round">1</span> завершён</h2>
+        <div id="reveal-results"></div>
+        <h3>Общий счёт</h3>
+        <div id="reveal-scoreboard"></div>
+        <p id="reveal-timer" style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;"></p>
+        <button id="next-round-btn" class="hidden">Следующий раунд →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="finished-view" class="view hidden">
+    <div class="card" style="width: 100%; max-width: 500px;">
+        <h2>🏆 Игра завершена</h2>
+        <div id="final-scoreboard"></div>
+        <button id="play-again-btn" class="hidden" style="margin-top: 20px;">Играть снова (в лобби)</button>
+        <div id="wait-host-msg" class="wait-host-text hidden">⏳ Ждем хоста, чтобы вернуться в лобби...</div>
+        <button id="leave-game-btn" class="leave-btn">Покинуть игру (на главную)</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const triviaData = [
+    { q: "Родина футбола", options: ["fr", "gb", "de"], correct: "gb" },
+    { q: "В какой из этих стран самый низкий индекс преступности", options: ["kr", "uz", "il"], correct: "uz" },
+    { q: "Какая страна меньше экспортирует рис", options: ["th", "ph", "jp"], correct: "jp" },
+    { q: "Какая страна больше", options: ["cn", "br", "ca"], correct: "ca" },
+    { q: "Лидер по добыче урана", options: ["kz", "ca", "ru"], correct: "kz" },
+    { q: "Какую страну называют страной утренней свежести", options: ["kr", "cn", "jp"], correct: "kr" },
+    { q: "Какую страну называют страной тысячи улыбок", options: ["cn", "th", "ru"], correct: "th" },
+    { q: "В каком из этих стран наибольшее употребление алкоголя на человека", options: ["ru", "cz", "ge"], correct: "ge" },
+    { q: "Какая страна занимает первое место в мире по числу часовых поясов", options: ["ru", "fr", "us"], correct: "fr" },
+    { q: "В какой стране находится самый высокий водопад мира Анхель", options: ["br", "au", "ve"], correct: "ve" },
+    { q: "В какой стране больше всего действующих вулканов", options: ["jp", "id", "us"], correct: "id" },
+    { q: "У какой страны самая длинная береговая линия в мире", options: ["ca", "ru", "ph"], correct: "ca" },
+    { q: "Страна с самой северной столицей", options: ["no", "is", "ru"], correct: "is" },
+    { q: "Лидер по выращиванию бананов", options: ["ph", "ru", "in"], correct: "in" },
+    { q: "Лидер по количеству кошек на человека", options: ["tr", "ru", "jp"], correct: "ru" },
+    { q: "Лидер по потреблению картофеля на человека", options: ["br", "by", "ru"], correct: "by" },
+    { q: "Родина тетриса", options: ["jp", "us", "ru"], correct: "ru" },
+    { q: "В какой стране наибольшая численность капибар", options: ["br", "ru", "au"], correct: "br" },
+    { q: "В какой стране наибольшая численность капибар", options: ["br", "ru", "au"], correct: "br" },
+    { q: "Какая страна первой признала независимость США", options: ["ma", "fr", "gb"], correct: "ma" },
+    { q: "Какая страна имеет военно-морской флот, хотя не имеет выхода к морю", options: ["bo", "mn", "zm"], correct: "bo" },
+    { q: "В какой стране больше всего озёр", options: ["ru", "ca", "us"], correct: "ca" },
+    { q: "В какой стране официально запрещена продажа жевательной резинки", options: ["br", "pk", "sg"], correct: "sg" },
+    { q: "В какой стране нет железных дорог", options: ["np", "is", "at"], correct: "is" },
+    { q: "Какая страна считается родиной кофе", options: ["br", "et", "co"], correct: "et" },
+    { q: "В какой стране больше всего пирамид", options: ["sd", "mx", "eg"], correct: "sd" },
+    { q: "Где появился круассан", options: ["at", "fr", "be"], correct: "at" }
+];
+</script>
+<script src="/assets/app.js?v=137"></script>
+</body>
+</html>

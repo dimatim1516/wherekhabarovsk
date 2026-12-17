@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhereKhabarovsk</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+    /* === ТЕМНЫЙ СКРОЛЛБАР === */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0f172a; /* Темный фон дорожки */
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #1e2a5a; /* Цвет ползунка */
+        border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #e94560; /* Розовый при наведении */
+    }
+
+    /* === ОБЩИЕ СТИЛИ === */
+    .hidden { display: none !important; }
+    * { 
+        box-sizing: border-box; 
+        margin: 0; 
+        padding: 0; 
+        font-family: system-ui, -apple-system, sans-serif; 
+    }
+
+    body {
+        background: radial-gradient(circle at center, #1e2a5a 0%, #0f172a 100%);
+        color: #eee;
+        position: relative;
+        overflow-x: hidden;
+        display: flex;            /* <--- ДОБАВИТЬ */
+        flex-direction: column;   /* <--- ДОБАВИТЬ */
+        min-height: 100vh;        /* <--- ДОБАВИТЬ */
+        overflow-y: scroll;
+    }
+
+    /* Свечение на фоне */
+    body::before {
+        content: '';
+        position: fixed; /* Фиксируем свечение, чтобы оно не скроллилось */
+        width: 600px;
+        height: 600px;
+        background: rgba(233, 69, 96, 0.15);
+        border-radius: 50%;
+        filter: blur(100px);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* === ГИРЛЯНДА === */
+    .garland-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        pointer-events: none;
+        z-index: 100;
+        overflow: hidden;
+    }
+    .garland-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    @keyframes glow-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(0.95); }
+    }
+    .bulb-glow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: glow-pulse 2.4s infinite ease-in-out;
+    }
+    .color-yellow .bulb-glow { animation-delay: 0s; }
+    .color-red .bulb-glow    { animation-delay: 0.6s; }
+    .color-blue .bulb-glow   { animation-delay: 1.2s; }
+    .color-green .bulb-glow  { animation-delay: 1.8s; }
+
+        main {
+        flex: 1 0 auto;
+        min-height: 100vh;       /* первый экран целиком занимает main: футер уходит ниже, до него нужно прокрутить */
+        min-height: 100svh;      /* то же для мобильных браузеров (учитывает адресную строку) */
+        display: flex;
+        justify-content: center; /* Центрируем карточку по горизонтали */
+        align-items: center;     /* Центрируем карточку по вертикали */
+        position: relative;
+        padding: 120px 20px;     /* сверху место под гирлянду, снизу под куки-баннер; карточка остаётся по центру */
+        z-index: 10;
+        box-sizing: border-box;
+    }
+
+    .main-container { 
+        width: 100%; 
+        max-width: 500px; /* Вернули как было */
+        position: relative; 
+        z-index: 10; 
+    }
+    
+     /* На экранах шире 1400px делаем карточку чуть больше */
+    @media (min-width: 1400px) {
+        .main-container {
+            max-width: 600px;
+        }
+    }
+
+    .card {
+        background: rgba(22, 33, 62, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 40px 30px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        text-align: center;
+    }
+
+    .title-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    .main-logo {
+        width: 45px;
+        height: 45px;
+        object-fit: contain;
+    }
+
+    h1 {
+        font-size: 2.2em;
+        background: linear-gradient(135deg, #fff, #aadaff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+        opacity: 0.7;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-size: 1.5em;
+    }
+
+    input {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.8);
+        color: #fff;
+        font-size: 18px;
+        margin-bottom: 15px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #e94560;
+        background: rgba(15, 23, 42, 1);
+        box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+    }
+
+    button {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, #e94560, #ff5b76);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+    }
+
+    .character {
+        position: absolute; 
+        top: 37%; 
+        transform: translateY(-50%); 
+        z-index: 1; 
+        pointer-events: none;
+        filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+        max-height: 60vh; /* <--- УМЕНЬШИЛИ С 70vh ДО 60vh, ЧТОБЫ ЛЕВЫЙ НЕ ПРОВАЛИВАЛСЯ */
+        object-fit: contain;
+    }
+
+
+    .char-left {
+        left: 2vw; 
+        /* Ширина теперь зависит от ширины экрана, но не больше 320px */
+        width: clamp(200px, 21vw, 360px); 
+        animation: floatLeft 4s ease-in-out infinite;
+    }
+    
+    .char-right {
+        right: 2vw; 
+        /* Чуть больше левого, максимум 370px */
+        width: clamp(240px, 29vw, 410px); 
+        animation: floatRight 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatLeft {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+
+    @keyframes floatRight {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Скрываем персонажей на узких экранах, чтобы не залезали на карточку */
+    @media (max-width: 1300px) {
+        .char-left, .char-right { display: none; }
+    }
+
+    /* === ФУТЕР === */
+    .site-footer {
+        background: rgba(15, 23, 42, 0.95);
+        padding: 20px 16px;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #94a3b8;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        z-index: 10;
+    }
+    .site-footer p { margin: 0 auto; max-width: 800px; }
+    .site-footer a { color: #aadaff; text-decoration: none; transition: color 0.2s; }
+    .site-footer a:hover { color: #ff5b76; text-decoration: underline; }
+    
+     /* === БАННЕР КУКИ === */
+    #cookie-banner {
+        position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+        background: rgba(22, 33, 62, 0.95); border: 1px solid #0f3460; border-radius: 12px;
+        padding: 15px 20px; width: 90%; max-width: 600px; z-index: 9999;
+        display: flex; justify-content: space-between; align-items: center; gap: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 12px; color: #ccc;
+    }
+    #cookie-banner button { width: auto; margin: 0; padding: 8px 20px; font-size: 14px; border-radius: 6px; flex-shrink: 0; }
+    @media (max-width: 600px) { #cookie-banner { flex-direction: column; text-align: center; padding: 10px; gap: 10px; } }
+    
+        /* === ТЕЛЕФОНЫ (узкие экраны) === */
+    @media (max-width: 600px) {
+        main { padding: 110px 14px 190px; }   /* сверху гирлянда, снизу запас под куки-баннер */
+        .card { padding: 30px 18px; }
+        .title-wrapper { gap: 10px; }
+        .main-logo { width: 36px; height: 36px; }
+        h1 { font-size: clamp(1.35em, 7.4vw, 2.2em); }
+        .subtitle { font-size: 1em; margin-bottom: 22px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="garland-container" id="garland"></div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main>
+    <!-- ЖУЛИК (исправлено имя файла на zhylik.png) -->
+    <img src="zhylik.png?v=2" class="character char-left" alt="Карт и Жулик" onerror="this.style.display='none'">
+    
+    <!-- ДАША (проверь, как точно называется файл в папке, dasha.png или dasha.jpg?) -->
+    <img src="dasha.png?v=2" class="character char-right" alt="Даша и Обезьянка" onerror="this.style.display='none'">
+
+        <div class="main-container">
+            <div class="card">
+                <div class="title-wrapper">
+                    <img src="logo.png" alt="Logo" class="main-logo" onerror="this.style.display='none'">
+                    <h1>WhereKhabarovsk</h1>
+                </div>
+                <p class="subtitle">Угадай место по панораме!</p>
+                
+                <h2>Создать лобби</h2>
+                <input type="text" id="nick-input" placeholder="Твой ник" maxlength="20" autocomplete="off">
+                <button id="create-btn">Играть</button>
+            </div>
+        </div>
+
+        <!-- БАННЕР КУКИ -->
+    <div id="cookie-banner" class="hidden">
+        <span>Мы используем файлы cookie для корректной работы игровых сессий и сохранения ваших настроек. Продолжая использовать сайт, вы соглашаетесь с этим.</span>
+        <button id="cookie-accept">ОК</button>
+    </div>
+    </main>
+    
+    <!-- ФУТЕР (Теперь он гарантированно внизу) -->
+    <footer class="site-footer">
+      <p>
+        Dora the Explorer and Boots are trademarks and copyrighted works of
+        <a href="https://www.paramount.com" target="_blank" rel="noopener noreferrer">Paramount</a> /
+        <a href="https://www.nick.com" target="_blank" rel="noopener noreferrer">Nickelodeon</a>,
+        shown here for educational purposes only. This site is non-commercial and
+        not affiliated with or endorsed by the rights holders. Rights holders:
+        to request removal, email
+        <a href="mailto:dimatim1516@gmail.com">dimatim1516@gmail.com</a>
+      </p>
+    </footer>
+
+    <!-- СКРИПТ ГИРЛЯНДЫ -->
+    <script>
+      (function() {
+        const container = document.getElementById('garland');
+        
+        const palette = [
+          { name: 'yellow', core: '#ffcc00', dark: '#cc8800', halo: 'rgba(255, 214, 102, 0.8)' },
+          { name: 'red',    core: '#ff3333', dark: '#cc0000', halo: 'rgba(255, 107, 107, 0.8)' },
+          { name: 'blue',   core: '#3399ff', dark: '#0055cc', halo: 'rgba(112, 181, 255, 0.8)' },
+          { name: 'green',  core: '#00e699', dark: '#009966', halo: 'rgba(110, 231, 183, 0.8)' }
+        ];
+
+        function renderGarland() {
+          const width = window.innerWidth;
+          const height = 100;
+          const segmentWidth = 360;
+          const segments = Math.ceil(width / segmentWidth) + 1;
+          
+          let wirePath = `M -10 30 `;
+          let bulbsMarkup = '';
+          let gradientsMarkup = '';
+          let bulbIndex = 0;
+
+          palette.forEach(color => {
+            gradientsMarkup += `
+              <radialGradient id="grad-${color.name}" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="30%" stop-color="${color.core}" />
+                <stop offset="100%" stop-color="${color.dark}" />
+              </radialGradient>
+            `;
+          });
+
+          for (let i = 0; i < segments; i++) {
+            const startX = i * segmentWidth - 10;
+            const midX = startX + segmentWidth / 2;
+            const endX = startX + segmentWidth;
+            
+            wirePath += `Q ${midX} 80, ${endX} 30 `;
+
+            const count = 8;
+            for (let j = 0; j < count; j++) {
+              const t = (j + 0.5) / count;
+              const x = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * midX + t * t * endX;
+              const y = (1 - t) * (1 - t) * 30 + 2 * (1 - t) * t * 80 + t * t * 30;
+
+              const isUp = bulbIndex % 2 === 0;
+              const angle = isUp ? -180 : 0; 
+              const slopeAngle = (t - 0.5) * -28;
+              const totalRotation = angle + slopeAngle;
+
+              const color = palette[bulbIndex % palette.length];
+
+              bulbsMarkup += `
+                <g class="color-${color.name}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${totalRotation.toFixed(1)})">
+                  <circle class="bulb-glow" cx="0" cy="14" r="22" fill="${color.halo}" style="filter: blur(6px);" />
+                  <circle class="bulb-glow" cx="0" cy="14" r="12" fill="${color.core}" style="filter: blur(2px); opacity: 0.8;" />
+                  <rect x="-4" y="0" width="8" height="7" rx="2" fill="#18181b" />
+                  <rect x="-3" y="1" width="6" height="2" fill="#3f3f46" />
+                  <ellipse cx="0" cy="14" rx="7" ry="9" fill="url(#grad-${color.name})" />
+                  <ellipse cx="-2.5" cy="11" rx="2" ry="3.5" fill="#ffffff" opacity="0.8" transform="rotate(-20)" />
+                </g>
+              `;
+              bulbIndex++;
+            }
+          }
+
+          container.innerHTML = `
+            <svg class="garland-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+              <defs>${gradientsMarkup}</defs>
+              <path d="${wirePath}" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="round" opacity="0.4" transform="translate(0, 2)"/>
+              <path d="${wirePath}" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" />
+              <path d="${wirePath}" transform="translate(0, 1)" fill="none" stroke="#444444" stroke-width="1" opacity="0.6" />
+              ${bulbsMarkup}
+            </svg>
+          `;
+        }
+
+        renderGarland();
+        window.addEventListener('resize', renderGarland);
+      })();
+    </script>
+
+    <!-- СКРИПТ ИГРЫ -->
+    <script>
+    // Куки
+    if (!localStorage.getItem('cookieAccepted')) {
+          document.getElementById('cookie-banner').classList.remove('hidden');
+      }
+      document.getElementById('cookie-accept').addEventListener('click', () => {
+          localStorage.setItem('cookieAccepted', 'true');
+          document.getElementById('cookie-banner').classList.add('hidden');
+      });
+    
+        document.getElementById('create-btn').addEventListener('click', async () => {
+          const nick = document.getElementById('nick-input').value.trim();
+          if (!nick) return alert('Введи ник');
+          if (!/^[a-zA-Zа-яА-ЯёЁ0-9_-]{1,20}$/u.test(nick)) return alert('Используй буквы, цифры, - и _ (до 20 символов)');
+          
+          localStorage.setItem('playerName', nick);
+          
+          const res = await fetch('/api/create_lobby.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({ player_name: nick })
+          });
+          const data = await res.json();
+          if (data.error) return alert(data.error);
+          window.location.href = data.url;
+        });
+        
+        document.getElementById('nick-input').addEventListener('keypress', e => {
+          if (e.key === 'Enter') document.getElementById('create-btn').click();
+        });
+    </script>
+    <script src="/assets/app.js?v=138"></script>
+</body>
+</html>
