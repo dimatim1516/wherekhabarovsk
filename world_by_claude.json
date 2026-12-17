@@ -1,0 +1,245 @@
+{
+  "name": "30 городов мира — GeoGuessr AI Battle",
+  "customCoordinates": [
+    {
+      "lat": 40.4203,
+      "lng": -3.7055,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Madrid"] }
+    },
+    {
+      "lat": 38.7195,
+      "lng": -9.1442,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Lisbon"] }
+    },
+    {
+      "lat": 48.2025,
+      "lng": 16.369,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Vienna"] }
+    },
+    {
+      "lat": 52.2325,
+      "lng": 21.0205,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Warsaw"] }
+    },
+    {
+      "lat": 37.9806,
+      "lng": 23.7325,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Athens"] }
+    },
+    {
+      "lat": 55.6735,
+      "lng": 12.564376,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Copenhagen"] }
+    },
+    {
+      "lat": 47.5057,
+      "lng": 19.0649,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Budapest"] }
+    },
+    {
+      "lat": 41.0087,
+      "lng": 28.975567,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Istanbul"] }
+    },
+    {
+      "lat": 59.338,
+      "lng": 18.062,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Stockholm"] }
+    },
+    {
+      "lat": 40.7535,
+      "lng": -73.9795,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["New York"] }
+    },
+    {
+      "lat": 41.8847,
+      "lng": -87.6245,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Chicago"] }
+    },
+    {
+      "lat": 19.4268,
+      "lng": -99.1675,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Mexico City"] }
+    },
+    {
+      "lat": -34.6037,
+      "lng": -58.3816,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Buenos Aires"] }
+    },
+    {
+      "lat": -23.5614,
+      "lng": -46.6559,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Sao Paulo"] }
+    },
+    {
+      "lat": -33.440356,
+      "lng": -70.65,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Santiago"] }
+    },
+    {
+      "lat": 4.6577,
+      "lng": -74.0549,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Bogota"] }
+    },
+    {
+      "lat": -12.1217,
+      "lng": -77.0297,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Lima"] }
+    },
+    {
+      "lat": 35.6925,
+      "lng": 139.703,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Tokyo"] }
+    },
+    {
+      "lat": 37.498,
+      "lng": 127.028,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Seoul"] }
+    },
+    {
+      "lat": 13.7285,
+      "lng": 100.5345,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Bangkok"] }
+    },
+    {
+      "lat": 1.304,
+      "lng": 103.8325,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Singapore"] }
+    },
+    {
+      "lat": 25.0418,
+      "lng": 121.544,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Taipei"] }
+    },
+    {
+      "lat": 22.2985,
+      "lng": 114.1722,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Hong Kong"] }
+    },
+    {
+      "lat": 12.9756,
+      "lng": 77.6068,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Bangalore"] }
+    },
+    {
+      "lat": -33.8731,
+      "lng": 151.2065,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Sydney"] }
+    },
+    {
+      "lat": -36.849,
+      "lng": 174.764,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Auckland"] }
+    },
+    {
+      "lat": -33.923,
+      "lng": 18.416,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Cape Town"] }
+    },
+    {
+      "lat": -26.1465,
+      "lng": 28.0425,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Johannesburg"] }
+    },
+    {
+      "lat": -29.859,
+      "lng": 31.0245,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Durban"] }
+    },
+    {
+      "lat": 32.0645,
+      "lng": 34.7745,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "extra": { "tags": ["Tel Aviv"] }
+    }
+  ]
+}

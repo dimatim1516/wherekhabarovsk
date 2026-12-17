@@ -1,0 +1,605 @@
+{
+ "name": "City squares of the world",
+ "customCoordinates": [
+  {
+   "lat": 55.7539,
+   "lng": 37.6208,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Red Square, Moscow"
+    ]
+   }
+  },
+  {
+   "lat": 59.9392,
+   "lng": 30.3158,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Palace Square, St Petersburg"
+    ]
+   }
+  },
+  {
+   "lat": 40.4155,
+   "lng": -3.7074,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza Mayor, Madrid"
+    ]
+   }
+  },
+  {
+   "lat": 45.434,
+   "lng": 12.3388,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Piazza San Marco, Venice"
+    ]
+   }
+  },
+  {
+   "lat": 41.8992,
+   "lng": 12.4731,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Piazza Navona, Rome"
+    ]
+   }
+  },
+  {
+   "lat": 41.9022,
+   "lng": 12.4539,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "St Peter's Square, Vatican"
+    ]
+   }
+  },
+  {
+   "lat": 48.8656,
+   "lng": 2.3212,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Place de la Concorde, Paris"
+    ]
+   }
+  },
+  {
+   "lat": 51.508,
+   "lng": -0.1281,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Trafalgar Square, London"
+    ]
+   }
+  },
+  {
+   "lat": 52.5219,
+   "lng": 13.4132,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Alexanderplatz, Berlin"
+    ]
+   }
+  },
+  {
+   "lat": 48.1374,
+   "lng": 11.5755,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Marienplatz, Munich"
+    ]
+   }
+  },
+  {
+   "lat": 50.0875,
+   "lng": 14.4213,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Old Town Square, Prague"
+    ]
+   }
+  },
+  {
+   "lat": 50.8467,
+   "lng": 4.3525,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Grand Place, Brussels"
+    ]
+   }
+  },
+  {
+   "lat": 52.3731,
+   "lng": 4.8926,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Dam Square, Amsterdam"
+    ]
+   }
+  },
+  {
+   "lat": 50.0617,
+   "lng": 19.9373,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Main Market Square, Krakow"
+    ]
+   }
+  },
+  {
+   "lat": 47.5149,
+   "lng": 19.0771,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Heroes' Square, Budapest"
+    ]
+   }
+  },
+  {
+   "lat": 37.9755,
+   "lng": 23.7348,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Syntagma Square, Athens"
+    ]
+   }
+  },
+  {
+   "lat": 41.037,
+   "lng": 28.985,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Taksim Square, Istanbul"
+    ]
+   }
+  },
+  {
+   "lat": 40.758,
+   "lng": -73.9855,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Times Square, New York"
+    ]
+   }
+  },
+  {
+   "lat": 37.788,
+   "lng": -122.4075,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Union Square, San Francisco"
+    ]
+   }
+  },
+  {
+   "lat": 19.4326,
+   "lng": -99.1332,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Zocalo, Mexico City"
+    ]
+   }
+  },
+  {
+   "lat": -34.6081,
+   "lng": -58.3702,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza de Mayo, Buenos Aires"
+    ]
+   }
+  },
+  {
+   "lat": -12.0464,
+   "lng": -77.03,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza Mayor, Lima"
+    ]
+   }
+  },
+  {
+   "lat": 4.5981,
+   "lng": -74.076,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza Bolivar, Bogota"
+    ]
+   }
+  },
+  {
+   "lat": -33.4378,
+   "lng": -70.6504,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza de Armas, Santiago"
+    ]
+   }
+  },
+  {
+   "lat": -34.9064,
+   "lng": -56.2015,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Plaza Independencia, Montevideo"
+    ]
+   }
+  },
+  {
+   "lat": -23.5505,
+   "lng": -46.6333,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Praca da Se, Sao Paulo"
+    ]
+   }
+  },
+  {
+   "lat": 31.6258,
+   "lng": -7.9891,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Jemaa el-Fnaa, Marrakesh"
+    ]
+   }
+  },
+  {
+   "lat": -33.9225,
+   "lng": 18.4218,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Greenmarket Square, Cape Town"
+    ]
+   }
+  },
+  {
+   "lat": 35.659,
+   "lng": 139.7006,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Hachiko Square, Shibuya, Tokyo"
+    ]
+   }
+  },
+  {
+   "lat": 37.5724,
+   "lng": 126.9769,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Gwanghwamun Square, Seoul"
+    ]
+   }
+  },
+  {
+   "lat": 3.1479,
+   "lng": 101.6934,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Merdeka Square, Kuala Lumpur"
+    ]
+   }
+  },
+  {
+   "lat": -6.1754,
+   "lng": 106.8272,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Merdeka Square, Jakarta"
+    ]
+   }
+  },
+  {
+   "lat": 13.7567,
+   "lng": 100.5018,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Democracy Monument, Bangkok"
+    ]
+   }
+  },
+  {
+   "lat": 28.6315,
+   "lng": 77.2167,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Connaught Place, Delhi"
+    ]
+   }
+  },
+  {
+   "lat": 39.6547,
+   "lng": 66.9758,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Registan, Samarkand"
+    ]
+   }
+  },
+  {
+   "lat": 50.4501,
+   "lng": 30.5234,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Maidan Nezalezhnosti, Kyiv"
+    ]
+   }
+  },
+  {
+   "lat": 41.6928,
+   "lng": 44.801,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Freedom Square, Tbilisi"
+    ]
+   }
+  },
+  {
+   "lat": 40.1776,
+   "lng": 44.5126,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Republic Square, Yerevan"
+    ]
+   }
+  },
+  {
+   "lat": 47.9187,
+   "lng": 106.917,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sukhbaatar Square, Ulaanbaatar"
+    ]
+   }
+  },
+  {
+   "lat": -33.8679,
+   "lng": 151.2112,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Martin Place, Sydney"
+    ]
+   }
+  },
+  {
+   "lat": -37.818,
+   "lng": 144.9691,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Federation Square, Melbourne"
+    ]
+   }
+  },
+  {
+   "lat": -36.8537,
+   "lng": 174.7637,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Aotea Square, Auckland"
+    ]
+   }
+  },
+  {
+   "lat": 45.4641,
+   "lng": 9.1919,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Piazza del Duomo, Milan"
+    ]
+   }
+  },
+  {
+   "lat": 43.7694,
+   "lng": 11.2556,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Piazza della Signoria, Florence"
+    ]
+   }
+  },
+  {
+   "lat": 38.7076,
+   "lng": -9.1364,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Praca do Comercio, Lisbon"
+    ]
+   }
+  },
+  {
+   "lat": 59.325,
+   "lng": 18.0709,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Stortorget, Stockholm"
+    ]
+   }
+  },
+  {
+   "lat": 60.1698,
+   "lng": 24.9522,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Senate Square, Helsinki"
+    ]
+   }
+  },
+  {
+   "lat": 59.437,
+   "lng": 24.7454,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Town Hall Square, Tallinn"
+    ]
+   }
+  },
+  {
+   "lat": 56.9474,
+   "lng": 24.1075,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Town Hall Square, Riga"
+    ]
+   }
+  },
+  {
+   "lat": 54.6858,
+   "lng": 25.2877,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Cathedral Square, Vilnius"
+    ]
+   }
+  }
+ ]
+}

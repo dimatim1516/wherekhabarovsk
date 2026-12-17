@@ -1,0 +1,605 @@
+{
+ "name": "Landmarks of the world",
+ "customCoordinates": [
+  {
+   "lat": 48.8584,
+   "lng": 2.2945,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Eiffel Tower"
+    ]
+   }
+  },
+  {
+   "lat": 51.5007,
+   "lng": -0.1246,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Big Ben"
+    ]
+   }
+  },
+  {
+   "lat": 41.8902,
+   "lng": 12.4922,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Colosseum"
+    ]
+   }
+  },
+  {
+   "lat": 52.5163,
+   "lng": 13.3777,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Brandenburg Gate"
+    ]
+   }
+  },
+  {
+   "lat": 41.4036,
+   "lng": 2.1744,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sagrada Familia"
+    ]
+   }
+  },
+  {
+   "lat": 51.5055,
+   "lng": -0.0754,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Tower Bridge"
+    ]
+   }
+  },
+  {
+   "lat": 50.0865,
+   "lng": 14.4114,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Charles Bridge"
+    ]
+   }
+  },
+  {
+   "lat": 37.9715,
+   "lng": 23.7257,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Acropolis, Athens"
+    ]
+   }
+  },
+  {
+   "lat": 41.0086,
+   "lng": 28.9802,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Hagia Sophia"
+    ]
+   }
+  },
+  {
+   "lat": 55.7525,
+   "lng": 37.6231,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "St Basil's Cathedral"
+    ]
+   }
+  },
+  {
+   "lat": 47.5576,
+   "lng": 10.7498,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Neuschwanstein Castle"
+    ]
+   }
+  },
+  {
+   "lat": 37.8199,
+   "lng": -122.4783,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Golden Gate Bridge"
+    ]
+   }
+  },
+  {
+   "lat": 40.6892,
+   "lng": -74.0445,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Statue of Liberty"
+    ]
+   }
+  },
+  {
+   "lat": 38.8893,
+   "lng": -77.0502,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Lincoln Memorial"
+    ]
+   }
+  },
+  {
+   "lat": 47.6205,
+   "lng": -122.3493,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Space Needle"
+    ]
+   }
+  },
+  {
+   "lat": 43.6426,
+   "lng": -79.3871,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "CN Tower"
+    ]
+   }
+  },
+  {
+   "lat": 22.9519,
+   "lng": -43.2105,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Christ the Redeemer"
+    ]
+   }
+  },
+  {
+   "lat": -13.1631,
+   "lng": -72.545,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Machu Picchu"
+    ]
+   }
+  },
+  {
+   "lat": 20.6843,
+   "lng": -88.5678,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Chichen Itza"
+    ]
+   }
+  },
+  {
+   "lat": -33.8568,
+   "lng": 151.2153,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sydney Opera House"
+    ]
+   }
+  },
+  {
+   "lat": 27.1751,
+   "lng": 78.0421,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Taj Mahal"
+    ]
+   }
+  },
+  {
+   "lat": 13.4125,
+   "lng": 103.867,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Angkor Wat"
+    ]
+   }
+  },
+  {
+   "lat": 3.1579,
+   "lng": 101.7116,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Petronas Towers"
+    ]
+   }
+  },
+  {
+   "lat": 25.1972,
+   "lng": 55.2744,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Burj Khalifa"
+    ]
+   }
+  },
+  {
+   "lat": 35.6586,
+   "lng": 139.7454,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Tokyo Tower"
+    ]
+   }
+  },
+  {
+   "lat": 34.9671,
+   "lng": 135.7727,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Fushimi Inari"
+    ]
+   }
+  },
+  {
+   "lat": 34.8394,
+   "lng": 134.6939,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Himeji Castle"
+    ]
+   }
+  },
+  {
+   "lat": 37.5796,
+   "lng": 126.977,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Gyeongbokgung"
+    ]
+   }
+  },
+  {
+   "lat": 30.3285,
+   "lng": 35.4444,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Petra Treasury"
+    ]
+   }
+  },
+  {
+   "lat": 29.9792,
+   "lng": 31.1342,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Pyramids of Giza"
+    ]
+   }
+  },
+  {
+   "lat": -17.9243,
+   "lng": 25.8572,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Victoria Falls"
+    ]
+   }
+  },
+  {
+   "lat": 38.7876,
+   "lng": -9.3906,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Pena Palace, Sintra"
+    ]
+   }
+  },
+  {
+   "lat": 37.1761,
+   "lng": -3.5881,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Alhambra"
+    ]
+   }
+  },
+  {
+   "lat": 48.6361,
+   "lng": -1.5115,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Mont-Saint-Michel"
+    ]
+   }
+  },
+  {
+   "lat": 55.9486,
+   "lng": -3.1999,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Edinburgh Castle"
+    ]
+   }
+  },
+  {
+   "lat": 51.1789,
+   "lng": -1.8262,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Stonehenge"
+    ]
+   }
+  },
+  {
+   "lat": 50.9413,
+   "lng": 6.9583,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Cologne Cathedral"
+    ]
+   }
+  },
+  {
+   "lat": 48.1845,
+   "lng": 16.3122,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Schonbrunn Palace"
+    ]
+   }
+  },
+  {
+   "lat": 43.723,
+   "lng": 10.3966,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Leaning Tower of Pisa"
+    ]
+   }
+  },
+  {
+   "lat": 50.8949,
+   "lng": 4.3415,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Atomium, Brussels"
+    ]
+   }
+  },
+  {
+   "lat": 59.9075,
+   "lng": 10.7531,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Oslo Opera House"
+    ]
+   }
+  },
+  {
+   "lat": 44.4275,
+   "lng": 26.0875,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Palace of Parliament, Bucharest"
+    ]
+   }
+  },
+  {
+   "lat": 34.1184,
+   "lng": -118.3004,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Griffith Observatory"
+    ]
+   }
+  },
+  {
+   "lat": 43.0828,
+   "lng": -79.0742,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Niagara Falls"
+    ]
+   }
+  },
+  {
+   "lat": 41.8827,
+   "lng": -87.6233,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Cloud Gate, Chicago"
+    ]
+   }
+  },
+  {
+   "lat": 40.7061,
+   "lng": -73.9969,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Brooklyn Bridge"
+    ]
+   }
+  },
+  {
+   "lat": 64.1417,
+   "lng": -21.9266,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Hallgrimskirkja, Reykjavik"
+    ]
+   }
+  },
+  {
+   "lat": 1.2834,
+   "lng": 103.8607,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Marina Bay Sands"
+    ]
+   }
+  },
+  {
+   "lat": 24.4128,
+   "lng": 54.475,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sheikh Zayed Mosque"
+    ]
+   }
+  },
+  {
+   "lat": -25.3444,
+   "lng": 131.0369,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Uluru"
+    ]
+   }
+  }
+ ]
+}

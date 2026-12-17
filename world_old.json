@@ -1,0 +1,1370 @@
+{
+  "name": "My points 105 v2",
+  "customCoordinates": [
+    {
+      "lat": 43.2704411,
+      "lng": 76.9517285,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.020627,
+      "lng": 44.680898,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 24.932336,
+      "lng": 102.745825,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 28.4174721,
+      "lng": -16.5465645,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 55.7515753,
+      "lng": 37.6179996,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -18.910441,
+      "lng": 47.525539,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 39.655018,
+      "lng": 66.975674,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.3109249,
+      "lng": 69.2615095,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -36.846058,
+      "lng": 174.766168,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.711589,
+      "lng": 139.80816,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 32.6671153,
+      "lng": -115.4646716,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 53.905128,
+      "lng": 27.555656,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 40.37125,
+      "lng": 49.848817,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 3.1561593,
+      "lng": 101.7125462,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.135521,
+      "lng": 129.110966,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.6590391,
+      "lng": 139.7005807,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 47.921247,
+      "lng": 106.872473,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 47.9173222,
+      "lng": 106.9205676,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -17.393655,
+      "lng": -66.156943,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 50.7319509,
+      "lng": 1.5948387,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 50.488216,
+      "lng": 30.480819,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.7093788,
+      "lng": 20.5060115,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 44.72356,
+      "lng": 37.768716,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.229464,
+      "lng": 76.974112,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 25.9974575,
+      "lng": -97.160482,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.0050054,
+      "lng": 39.6970854,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.685085,
+      "lng": 139.7105549,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -34.9054672,
+      "lng": -56.1851072,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 31.2814006,
+      "lng": 30.0133342,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 56.143934,
+      "lng": 47.253758,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.994604,
+      "lng": 73.249454,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 32.0394628,
+      "lng": 34.745666,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 25.7887289,
+      "lng": -80.13035,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.9405187,
+      "lng": 48.3785398,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 56.1044982,
+      "lng": 47.27115,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -13.1639506,
+      "lng": -72.5446867,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -27.1251497,
+      "lng": -109.2771966,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.2096511,
+      "lng": 76.9546498,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.959863,
+      "lng": 20.475088,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.9694146,
+      "lng": 73.4461232,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 46.828834,
+      "lng": 29.486661,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 48.520417,
+      "lng": 44.495385,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.3158008,
+      "lng": 69.2475045,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 46.4880029,
+      "lng": 30.7411916,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 47.9227862,
+      "lng": 106.9243025,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -22.6803279,
+      "lng": 14.5254557,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 46.4738674,
+      "lng": 30.7643016,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 55.387217,
+      "lng": 43.812833,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 37.565501,
+      "lng": 127.005714,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 27.1733248,
+      "lng": 78.0420891,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -23.6130856,
+      "lng": -46.6968566,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 21.835301,
+      "lng": 73.716054,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 66.0831287,
+      "lng": 76.6717085,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.7185239,
+      "lng": 55.9374161,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.22308,
+      "lng": 76.971154,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -21.3432474,
+      "lng": 55.478179,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 34.6877974,
+      "lng": 135.5254922,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 12.1040224,
+      "lng": -68.9326178,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 39.0098034,
+      "lng": 125.7504854,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.0177122,
+      "lng": 44.6798388,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.454107,
+      "lng": 139.631985,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 51.131731188779966,
+      "lng": 71.40656199839121,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 40.3614996,
+      "lng": 49.8224362,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 51.160454,
+      "lng": 71.4245386,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 26.2133286,
+      "lng": 127.6547094,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 46.8327043,
+      "lng": 29.6407535,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 37.386211,
+      "lng": 126.639973,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.8938459,
+      "lng": 42.7162646,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.455408,
+      "lng": 139.6359724,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 22.197264,
+      "lng": 113.541048,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 56.6339083,
+      "lng": 47.901823,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 39.6575997,
+      "lng": 66.9537385,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 50.4583706,
+      "lng": 30.5181243,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -20.25042,
+      "lng": 44.4190631,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 9.0099323,
+      "lng": 38.7636588,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.718916,
+      "lng": 55.987967,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.00986,
+      "lng": 39.726651,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 12.2731348,
+      "lng": 109.2016017,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 44.8080657,
+      "lng": 20.4569056,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 23.1092578,
+      "lng": 113.3338775,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 18.9411964,
+      "lng": 72.8238119,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 33.812577,
+      "lng": -117.918953,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 55.8272184,
+      "lng": 49.0999066,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 11.959623,
+      "lng": 121.925647,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 21.840114,
+      "lng": -78.76092,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 51.8250272,
+      "lng": 107.5863032,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 41.311253,
+      "lng": 69.279533,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 35.158963,
+      "lng": 129.160402,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 37.425674,
+      "lng": 126.682247,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 43.5684822,
+      "lng": 27.8334405,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -17.7836931,
+      "lng": -63.181765,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 57.4890859,
+      "lng": 60.2226913,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 37.390473,
+      "lng": 126.646475,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 28.4189424,
+      "lng": -81.5812066,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 18.939823,
+      "lng": 72.835024,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -27.074665,
+      "lng": -109.322307,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 48.8523803,
+      "lng": 2.3496327,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 54.973395,
+      "lng": 73.412715,
+      "heading": 0,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 45.622005,
+      "lng": 63.2166429,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -25.7412113,
+      "lng": 28.211587,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 45.628296,
+      "lng": 63.321167,
+      "heading": 270,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 48.809823,
+      "lng": 44.4778567,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 51.3942451,
+      "lng": 30.1070103,
+      "heading": 90,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": 53.9167315,
+      "lng": 27.427689,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    },
+    {
+      "lat": -43.9618794,
+      "lng": 170.1992012,
+      "heading": 180,
+      "pitch": 0,
+      "zoom": 0,
+      "panoId": null,
+      "countryCode": null,
+      "stateCode": null,
+      "extra": {
+        "tags": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+ "name": "Bank headquarters of the world",
+ "customCoordinates": [
+  {
+   "lat": 51.5051619,
+   "lng": -0.0234975,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "HSBC HQ, 8 Canada Square, London"
+    ]
+   }
+  },
+  {
+   "lat": 35.6553873,
+   "lng": 139.7602631,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "SoftBank, Minato City, Tokyo"
+    ]
+   }
+  },
+  {
+   "lat": 51.5158,
+   "lng": -0.093,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Lloyds Banking Group HQ, London"
+    ]
+   }
+  },
+  {
+   "lat": 55.9499,
+   "lng": -3.1937,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of Scotland HQ, The Mound, Edinburgh"
+    ]
+   }
+  },
+  {
+   "lat": 48.8714,
+   "lng": 2.3366,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "BNP Paribas HQ, Paris"
+    ]
+   }
+  },
+  {
+   "lat": 50.1135985,
+   "lng": 8.6689212,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Deutsche Bank Twin Towers, Frankfurt"
+    ]
+   }
+  },
+  {
+   "lat": 47.3704,
+   "lng": 8.5388,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "UBS HQ, Zurich"
+    ]
+   }
+  },
+  {
+   "lat": 52.3394,
+   "lng": 4.8731,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "ABN AMRO HQ, Amsterdam"
+    ]
+   }
+  },
+  {
+   "lat": 40.4182,
+   "lng": -3.693,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banco de Espana, Madrid"
+    ]
+   }
+  },
+  {
+   "lat": 41.9009,
+   "lng": 12.4947,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banca d'Italia, Rome"
+    ]
+   }
+  },
+  {
+   "lat": 45.4838,
+   "lng": 9.19,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "UniCredit Tower, Milan"
+    ]
+   }
+  },
+  {
+   "lat": 55.6739,
+   "lng": 12.588,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Danske Bank HQ, Copenhagen"
+    ]
+   }
+  },
+  {
+   "lat": 59.3317,
+   "lng": 18.0677,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sveriges Riksbank, Stockholm"
+    ]
+   }
+  },
+  {
+   "lat": 59.9105,
+   "lng": 10.7399,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Norges Bank, Oslo"
+    ]
+   }
+  },
+  {
+   "lat": 48.1847,
+   "lng": 16.3776,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Erste Group Campus, Vienna"
+    ]
+   }
+  },
+  {
+   "lat": 38.711,
+   "lng": -9.1367,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banco de Portugal, Lisbon"
+    ]
+   }
+  },
+  {
+   "lat": 55.6998779,
+   "lng": 37.578817,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Sberbank HQ, Moscow"
+    ]
+   }
+  },
+  {
+   "lat": 55.762906,
+   "lng": 37.6200017,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of Russia, Moscow"
+    ]
+   }
+  },
+  {
+   "lat": 50.4474,
+   "lng": 30.5287,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "National Bank of Ukraine, Kyiv"
+    ]
+   }
+  },
+  {
+   "lat": 41.0813,
+   "lng": 29.0102,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Isbank Towers, Istanbul"
+    ]
+   }
+  },
+  {
+   "lat": 40.7554,
+   "lng": -73.9751,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "JPMorgan Chase HQ, New York"
+    ]
+   }
+  },
+  {
+   "lat": 35.227,
+   "lng": -80.8431,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of America Corporate Center, Charlotte"
+    ]
+   }
+  },
+  {
+   "lat": 37.7919,
+   "lng": -122.4018,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Wells Fargo Center, San Francisco"
+    ]
+   }
+  },
+  {
+   "lat": 40.7148,
+   "lng": -74.0149,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Goldman Sachs HQ, New York"
+    ]
+   }
+  },
+  {
+   "lat": 38.8929,
+   "lng": -77.0459,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Federal Reserve Board, Washington"
+    ]
+   }
+  },
+  {
+   "lat": 40.7088,
+   "lng": -74.0089,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Federal Reserve Bank of New York"
+    ]
+   }
+  },
+  {
+   "lat": 43.6493,
+   "lng": -79.3808,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Scotia Plaza, Toronto"
+    ]
+   }
+  },
+  {
+   "lat": 43.646,
+   "lng": -79.3807,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Royal Bank Plaza, Toronto"
+    ]
+   }
+  },
+  {
+   "lat": 19.4349,
+   "lng": -99.1404,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banco de Mexico, Mexico City"
+    ]
+   }
+  },
+  {
+   "lat": 19.4228887,
+   "lng": -99.1751944,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "BBVA Mexico Tower, Mexico City"
+    ]
+   }
+  },
+  {
+   "lat": -34.6096514,
+   "lng": -58.3882893,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banco de la Nacion Argentina, Buenos Aires"
+    ]
+   }
+  },
+  {
+   "lat": -15.7978,
+   "lng": -47.8893,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Banco do Brasil HQ, Brasilia"
+    ]
+   }
+  },
+  {
+   "lat": 22.2794,
+   "lng": 114.1615,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of China Tower, Hong Kong"
+    ]
+   }
+  },
+  {
+   "lat": 1.2853,
+   "lng": 103.8512,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "UOB Plaza, Singapore"
+    ]
+   }
+  },
+  {
+   "lat": 35.6780072,
+   "lng": 139.763247,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "MUFG Bank HQ, Tokyo"
+    ]
+   }
+  },
+  {
+   "lat": 35.6866,
+   "lng": 139.771,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of Japan, Tokyo"
+    ]
+   }
+  },
+  {
+   "lat": 37.561100,
+   "lng": 126.981000,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank of Korea, Seoul"
+    ]
+   }
+  },
+  {
+   "lat": 18.9261,
+   "lng": 72.8232,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "State Bank of India HQ, Mumbai"
+    ]
+   }
+  },
+  {
+   "lat": 18.9324129,
+   "lng": 72.8355561,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Reserve Bank of India, Mumbai"
+    ]
+   }
+  },
+  {
+   "lat": 13.7238472,
+   "lng": 100.52103,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bangkok Bank HQ"
+    ]
+   }
+  },
+  {
+   "lat": -6.1861,
+   "lng": 106.8236,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bank Indonesia, Jakarta"
+    ]
+   }
+  },
+  {
+   "lat": -37.8199,
+   "lng": 144.9487,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "ANZ Centre, Melbourne"
+    ]
+   }
+  },
+  {
+   "lat": -33.8678,
+   "lng": 151.2106,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Reserve Bank of Australia, Sydney"
+    ]
+   }
+  },
+  {
+   "lat": -26.2064,
+   "lng": 28.0393,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Standard Bank Centre, Johannesburg"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "name": "Stadiums of the world",
+ "customCoordinates": [
+  {
+   "lat": 41.3795758,
+   "lng": 2.1210855,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Camp Nou, Barcelona"
+    ]
+   }
+  },
+  {
+   "lat": 40.4519259,
+   "lng": -3.6881813,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Santiago Bernabeu, Madrid"
+    ]
+   }
+  },
+  {
+   "lat": 53.4640683,
+   "lng": -2.2897858,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Old Trafford, Manchester"
+    ]
+   }
+  },
+  {
+   "lat": 53.4312154,
+   "lng": -2.9619608,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Anfield, Liverpool"
+    ]
+   }
+  },
+  {
+   "lat": 51.556,
+   "lng": -0.2796,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Wembley, London"
+    ]
+   }
+  },
+  {
+   "lat": 48.2170862,
+   "lng": 11.6249099,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Allianz Arena, Munich"
+    ]
+   }
+  },
+  {
+   "lat": 51.4939595,
+   "lng": 7.4514429,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Signal Iduna Park, Dortmund"
+    ]
+   }
+  },
+  {
+   "lat": 45.4763745,
+   "lng": 9.1243496,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "San Siro, Milan"
+    ]
+   }
+  },
+  {
+   "lat": 41.934,
+   "lng": 12.4547,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Stadio Olimpico, Rome"
+    ]
+   }
+  },
+  {
+   "lat": 45.1087415,
+   "lng": 7.6425153,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Allianz Stadium, Turin"
+    ]
+   }
+  },
+  {
+   "lat": 48.9245,
+   "lng": 2.3601,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Stade de France, Paris"
+    ]
+   }
+  },
+  {
+   "lat": 48.8420396,
+   "lng": 2.2514177,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Parc des Princes, Paris"
+    ]
+   }
+  },
+  {
+   "lat": 52.3131903,
+   "lng": 4.9429828,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Johan Cruyff Arena, Amsterdam"
+    ]
+   }
+  },
+  {
+   "lat": 38.7531543,
+   "lng": -9.1830859,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Estadio da Luz, Lisbon"
+    ]
+   }
+  },
+  {
+   "lat": 41.1625974,
+   "lng": -8.5854886,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Estadio do Dragao, Porto"
+    ]
+   }
+  },
+  {
+   "lat": 55.7164715,
+   "lng": 37.5563864,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Luzhniki, Moscow"
+    ]
+   }
+  },
+  {
+   "lat": 59.9729469,
+   "lng": 30.2241676,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Gazprom Arena, St Petersburg"
+    ]
+   }
+  },
+  {
+   "lat": 55.8209758,
+   "lng": 49.1643348,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Kazan Arena"
+    ]
+   }
+  },
+  {
+   "lat": 50.4352901,
+   "lng": 30.5218194,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Olimpiyskiy, Kyiv"
+    ]
+   }
+  },
+  {
+   "lat": 41.0394717,
+   "lng": 28.9957758,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Vodafone Park, Istanbul"
+    ]
+   }
+  },
+  {
+   "lat": 51.107726,
+   "lng": 71.4082541,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Astana Arena"
+    ]
+   }
+  },
+  {
+   "lat": -22.9114173,
+   "lng": -43.231554,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Maracana, Rio de Janeiro"
+    ]
+   }
+  },
+  {
+   "lat": -34.6344499,
+   "lng": -58.3647861,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "La Bombonera, Buenos Aires"
+    ]
+   }
+  },
+  {
+   "lat": -34.5453,
+   "lng": -58.4497,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Monumental, Buenos Aires"
+    ]
+   }
+  },
+  {
+   "lat": -34.8962488,
+   "lng": -56.152921,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Estadio Centenario, Montevideo"
+    ]
+   }
+  },
+  {
+   "lat": 19.3030713,
+   "lng": -99.1479693,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Estadio Azteca, Mexico City"
+    ]
+   }
+  },
+  {
+   "lat": -12.0659721,
+   "lng": -77.0341863,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Estadio Nacional, Lima"
+    ]
+   }
+  },
+  {
+   "lat": 40.8121194,
+   "lng": -74.0766253,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "MetLife Stadium, New Jersey"
+    ]
+   }
+  },
+  {
+   "lat": 40.8295553,
+   "lng": -73.9248982,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Yankee Stadium, New York"
+    ]
+   }
+  },
+  {
+   "lat": 41.9484,
+   "lng": -87.6553,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Wrigley Field, Chicago"
+    ]
+   }
+  },
+  {
+   "lat": 42.3471913,
+   "lng": -71.0969108,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Fenway Park, Boston"
+    ]
+   }
+  },
+  {
+   "lat": 44.5026821,
+   "lng": -88.0638904,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Lambeau Field, Green Bay"
+    ]
+   }
+  },
+  {
+   "lat": 33.9536228,
+   "lng": -118.3371064,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "SoFi Stadium, Los Angeles"
+    ]
+   }
+  },
+  {
+   "lat": 34.1600531,
+   "lng": -118.1686739,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Rose Bowl, Pasadena"
+    ]
+   }
+  },
+  {
+   "lat": 43.6414,
+   "lng": -79.3894,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Rogers Centre, Toronto"
+    ]
+   }
+  },
+  {
+   "lat": 35.6775975,
+   "lng": 139.7163768,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "National Stadium, Tokyo"
+    ]
+   }
+  },
+  {
+   "lat": 35.706698,
+   "lng": 139.7518098,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Tokyo Dome"
+    ]
+   }
+  },
+  {
+   "lat": 34.7225927,
+   "lng": 135.3613176,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Koshien Stadium, Nishinomiya"
+    ]
+   }
+  },
+  {
+   "lat": 37.568300,
+   "lng": 126.897200,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Seoul World Cup Stadium"
+    ]
+   }
+  },
+  {
+   "lat": 37.568312,
+   "lng": 126.897203,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Jamsil Olympic Stadium, Seoul"
+    ]
+   }
+  },
+  {
+   "lat": 3.054700,
+   "lng": 101.691500,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Bukit Jalil National Stadium, KL"
+    ]
+   }
+  },
+  {
+   "lat": 13.7549604,
+   "lng": 100.622200,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Rajamangala Stadium, Bangkok"
+    ]
+   }
+  },
+  {
+   "lat": 18.9368804,
+   "lng": 72.8255861,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Wankhede Stadium, Mumbai"
+    ]
+   }
+  },
+  {
+   "lat": 22.564454,
+   "lng": 88.3449959,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Eden Gardens, Kolkata"
+    ]
+   }
+  },
+  {
+   "lat": 23.0910358,
+   "lng": 72.5967579,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Narendra Modi Stadium, Ahmedabad"
+    ]
+   }
+  },
+  {
+   "lat": -37.8184854,
+   "lng": 144.9827218,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Melbourne Cricket Ground"
+    ]
+   }
+  },
+  {
+   "lat": -33.8470132,
+   "lng": 151.0609642,
+   "heading": 180,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Stadium Australia, Sydney"
+    ]
+   }
+  },
+  {
+   "lat": -36.8756195,
+   "lng": 174.742976,
+   "heading": 270,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Eden Park, Auckland"
+    ]
+   }
+  },
+  {
+   "lat": -26.2331787,
+   "lng": 27.9841232,
+   "heading": 0,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "FNB Stadium, Johannesburg"
+    ]
+   }
+  },
+  {
+   "lat": -33.9050995,
+   "lng": 18.4102826,
+   "heading": 90,
+   "pitch": 0,
+   "zoom": 0,
+   "extra": {
+    "tags": [
+     "Cape Town Stadium"
+    ]
+   }
+  }
+ ]
+}
